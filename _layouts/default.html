@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#c8372d">
   <title>{% if page.nazov %}{{ page.nazov }} · {% endif %}{{ site.title }}</title>
   <link rel="preload" href="{{ '/assets/fonts/archivo-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect x='4' y='4' width='92' height='92' rx='14' fill='%23f4efe6' stroke='%23c8372d' stroke-width='8'/><text x='50' y='70' font-family='Arial Black,Arial' font-weight='900' font-size='56' text-anchor='middle' fill='%23c8372d'>R</text></svg>">
 </head>
 <body class="{% if page.layout == 'recept' %}stranka-recept{% else %}stranka-uvod{% endif %}">

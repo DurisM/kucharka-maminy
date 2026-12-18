@@ -54,4 +54,4 @@ uvod: true
   {% endfor %}
 </div>
 <script>window.SEARCH_URL = "{{ '/search.json' | relative_url }}";</script>
-<script type="module" src="{{ '/assets/js/hladanie.js' | relative_url }}"></script>
+<script type="module" src="{{ '/assets/js/hladanie.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
