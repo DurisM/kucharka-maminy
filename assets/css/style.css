@@ -66,7 +66,21 @@ main { flex: 1; }
 .hladanie input::placeholder { color: #b49a92; }
 .hladanie input:focus { outline: none; border-bottom-color: var(--cervena-tmava); }
 .pocet { color: var(--jemny); font-size: .85rem; margin: .4rem 0 0; text-transform: uppercase; letter-spacing: .06em; }
-#vysledky { margin-top: 1rem; }
+/* Rozbaľovací zoznam výsledkov pod poľom */
+.hladanie-obal { position: relative; }
+.rozbal { position: absolute; z-index: 20; left: 0; right: 0; top: calc(100% + .3rem);
+  background: var(--papier); border: 2px solid var(--cervena); border-radius: 10px;
+  box-shadow: 0 12px 28px rgba(58,42,38,.18); overflow: hidden; text-align: left; }
+.rozbal-pocet { margin: 0; padding: .45rem .9rem; font-size: .75rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: .06em; color: var(--cervena); border-bottom: 1px solid rgba(200,55,45,.3); }
+#vysledky { list-style: none; margin: 0; padding: 0; max-height: min(55vh, 26rem); overflow-y: auto; }
+#vysledky li a { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
+  padding: .5rem .9rem; color: var(--text); text-decoration: none; font-weight: 500;
+  border-bottom: 1px dashed rgba(200,55,45,.2); }
+#vysledky li:last-child a { border-bottom: 0; }
+#vysledky li a small { color: var(--jemny); font-size: .72rem; text-transform: uppercase; letter-spacing: .04em; white-space: nowrap; }
+#vysledky li a:hover, #vysledky li.aktivny a { background: rgba(200,55,45,.09); color: var(--cervena); }
+.hladanie input::-webkit-search-cancel-button { cursor: pointer; }
 
 /* Kategórie */
 .dlazdice { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); column-gap: 2rem; margin: 0 0 2rem;
@@ -140,6 +154,7 @@ mark.neiste { background: rgba(200,55,45,.15); color: var(--cervena-tmava); padd
   .obalka-riadok { font-size: .72rem; }
   .obalka-kresba { max-width: 260px; }
   .podpis { font-size: 2.3rem; right: -2.6rem; top: 52%; }
+  #vysledky li a { flex-direction: column; gap: 0; }
   .recept-telo { grid-template-columns: 1fr; gap: 1rem; }
   .fotky { position: static; display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: .8rem; order: -1; }
   .podnadpis { font-size: 1.9rem; }

@@ -15,12 +15,18 @@ uvod: true
   </div>
 </header>
 <section class="hladanie">
-  <label class="pole">
-    <svg class="lupa" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.3 15.3 21 21"/></svg>
-    <input id="q" type="search" placeholder="Recept alebo surovina, napr. tvaroh" autocomplete="off" aria-label="Hľadať recept">
-  </label>
-  <p id="pocet" class="pocet">Hľadaj v {{ recepty.size }} receptoch</p>
-  <ul id="vysledky" class="zoznam" hidden></ul>
+  <div class="hladanie-obal">
+    <label class="pole">
+      <svg class="lupa" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.3 15.3 21 21"/></svg>
+      <input id="q" type="search" placeholder="Recept alebo surovina, napr. tvaroh" autocomplete="off" aria-label="Hľadať recept"
+        role="combobox" aria-expanded="false" aria-controls="vysledky" aria-autocomplete="list">
+    </label>
+    <div id="rozbal" class="rozbal" hidden>
+      <p id="pocet-vysledkov" class="rozbal-pocet"></p>
+      <ul id="vysledky" role="listbox" aria-label="Výsledky vyhľadávania"></ul>
+    </div>
+  </div>
+  <p class="pocet">Hľadaj v {{ recepty.size }} receptoch</p>
 </section>
 
 <div id="prehlad">
