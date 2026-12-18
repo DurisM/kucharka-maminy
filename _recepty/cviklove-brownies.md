@@ -2,9 +2,9 @@
 nazov: "Cviklové brownies"
 kategoria: Koláče a zákusky
 tagy: [brownies, cvikla, čokoláda, kakao]
-fotky: [IMG_3848]
+fotky: [IMG_3848, IMG_3959]
 stav: overene
-poznamka: "Výstrižok z letáku, 15 porcií. Ozdoba z krému na obrázku nie je na fotke opísaná."
+poznamka: "Výstrižok z letáku, 15 porcií. Postup ozdoby nie je opísaný (asi ganáš zo smotany a čokolády)."
 ---
 
 ## Suroviny
@@ -16,6 +16,10 @@ poznamka: "Výstrižok z letáku, 15 porcií. Ozdoba z krému na obrázku nie je
 - 200 g trstinového cukru
 - 50 g hladkej múky
 - 2 lyžice kakaa
+
+### Na ozdobenie
+- 50 g čokolády na varenie (40 % kakaa)
+- 250 ml smotany na šľahanie (33 %)
 
 ## Postup
 
