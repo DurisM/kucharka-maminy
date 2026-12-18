@@ -1,0 +1,48 @@
+---
+layout: default
+uvod: true
+---
+{% assign recepty = site.recepty | sort: "nazov" %}
+<header class="obalka">
+  <div class="obalka-riadok"><span>Rodinná kuchárka</span><span>{{ recepty.size }} receptov</span></div>
+  <svg class="obluk" viewBox="0 0 600 200" aria-label="Recepty" role="img">
+    <path id="oblukCesta" d="M20 190 Q300 0 580 190" fill="none"/>
+    <text><textPath href="#oblukCesta" startOffset="50%" text-anchor="middle">RECEPTY</textPath></text>
+  </svg>
+  <div class="obalka-kresba">
+    {% include kresba.svg %}
+    <span class="script podpis">od mamy</span>
+  </div>
+</header>
+<section class="hladanie">
+  <input id="q" type="search" placeholder="Recept alebo surovina, napr. tvaroh" autocomplete="off">
+  <p id="pocet" class="pocet">Hľadaj v {{ recepty.size }} receptoch</p>
+  <ul id="vysledky" class="zoznam" hidden></ul>
+</section>
+
+<div id="prehlad">
+  <nav class="dlazdice">
+    {% for k in site.kategorie %}
+      {% assign vk = recepty | where: "kategoria", k %}
+      {% if vk.size > 0 %}
+      <a href="#{{ k | slugify }}"><span>{{ k }}</span> <small>{{ vk.size }}</small></a>
+      {% endif %}
+    {% endfor %}
+  </nav>
+
+  {% for k in site.kategorie %}
+    {% assign vk = recepty | where: "kategoria", k %}
+    {% if vk.size > 0 %}
+    <section class="kategoria" id="{{ k | slugify }}">
+      <h2>{{ k }}</h2>
+      <ul class="zoznam">
+        {% for r in vk %}
+        <li><a href="{{ r.url | relative_url }}">{{ r.nazov }}</a>{% if r.stav == "na-kontrolu" %} <span class="znacka" title="Treba skontrolovať s fotkou">na kontrolu</span>{% endif %}</li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+  {% endfor %}
+</div>
+<script>window.SEARCH_URL = "{{ '/search.json' | relative_url }}";</script>
+<script type="module" src="{{ '/assets/js/hladanie.js' | relative_url }}"></script>

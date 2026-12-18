@@ -1,0 +1,36 @@
+title: Recepty od mamy
+description: Rodinná kuchárka s maminými receptami
+lang: sk
+baseurl: "/kucharka-maminy"
+url: "https://durism.github.io"
+
+collections:
+  recepty:
+    output: true
+    permalink: /recepty/:name/
+
+defaults:
+  - scope:
+      path: ""
+      type: recepty
+    values:
+      layout: recept
+
+# Poradie kategórií na úvodnej stránke
+kategorie:
+  - Polievky
+  - Hlavné jedlá
+  - Prílohy, omáčky a šaláty
+  - Slané pečivo a pagáče
+  - Kysnuté a sladké pečivo
+  - Koláče a zákusky
+  - Torty
+  - Drobné a vianočné pečivo
+  - Nápoje a ostatné
+
+exclude:
+  - README.md
+  - NAVOD.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor

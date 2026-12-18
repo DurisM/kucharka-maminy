@@ -1,0 +1,36 @@
+---
+layout: default
+---
+<article class="recept">
+  <p class="drobenka"><a href="{{ '/' | relative_url }}">← Všetky recepty</a></p>
+  <h1>{{ page.nazov }}</h1>
+  <p class="script podnadpis"><a href="{{ '/' | relative_url }}#{{ page.kategoria | slugify }}">{{ page.kategoria | downcase }}</a></p>
+
+  {% if page.tagy.size > 0 %}
+  <p class="tagy">{% for t in page.tagy %}<a class="tag" href="{{ '/' | relative_url }}?q={{ t | url_encode }}">{{ t }}</a>{% endfor %}</p>
+  {% endif %}
+
+  {% if page.stav == "na-kontrolu" %}
+  <p class="upozornenie"><strong>Na kontrolu.</strong> Tento recept ešte treba skontrolovať. Neisté miesta sú označené <mark class="neiste">[?]</mark>, porovnaj ich s fotkou.</p>
+  {% endif %}
+  {% if page.poznamka and page.poznamka != "" %}<p class="poznamka">{{ page.poznamka }}</p>{% endif %}
+
+  <div class="recept-telo">
+    <div class="text">
+      {{ content }}
+    </div>
+    <aside class="fotky" id="galeria">
+      {% for f in page.fotky %}
+      {% assign rozmer = site.data.fotky[f] %}
+      <a class="foto" href="{{ '/assets/foto/plna/' | append: f | append: '.jpg' | relative_url }}"
+         data-pswp-width="{{ rozmer.w | default: 1500 }}" data-pswp-height="{{ rozmer.h | default: 2000 }}" target="_blank">
+        <img src="{{ '/assets/foto/nahlad/' | append: f | append: '.jpg' | relative_url }}" alt="Fotka receptu {{ page.nazov }}" loading="lazy">
+        <span>Pôvodný zápis ↗</span>
+      </a>
+      {% endfor %}
+    </aside>
+  </div>
+</article>
+
+<link rel="stylesheet" href="{{ '/assets/vendor/photoswipe/photoswipe.css' | relative_url }}">
+<script type="module" src="{{ '/assets/js/recept.js' | relative_url }}"></script>
