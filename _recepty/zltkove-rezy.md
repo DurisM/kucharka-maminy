@@ -10,7 +10,7 @@ poznamka: "Mamin rukopis. Dávka je na celý veľký plech. Číslo „21“ pri
 ## Suroviny
 
 ### Cesto
-- 4 vajcia (žĺtky a bielky zvlášť)
+- 4 bielky
 - 10 dkg hladkej múky
 - 21 dkg masla [?]
 - 21 dkg orechov [?]
@@ -19,9 +19,9 @@ poznamka: "Mamin rukopis. Dávka je na celý veľký plech. Číslo „21“ pri
 ### Žĺtková poleva
 - 4 žĺtky
 - 20 dkg cukru
-- citrónová šťava
+- trocha citrónovej šťavy
 
 ## Postup
 
-1. Vymiešať maslo s cukrom a žĺtkami, pridať orechy, múku a sneh z bielkov. Upiecť.
-2. Žĺtková poleva: vymiešať žĺtky s cukrom a citrónovou šťavou a vyliať na horúci koláč.
+1. Vymiešať maslo s cukrom, pridať orechy, sneh z bielkov a múku. Upiecť.
+2. Žĺtková poleva: vymiešať žĺtky s cukrom a trochou citrónovej šťavy a vyliať na horúci upečený plát.
