@@ -1,0 +1,8 @@
+<div class="panel" id="panel" data-zdroj="{{ '/zoznam.json' | relative_url }}?v={{ site.time | date: '%s' }}" data-aktualny="{{ page.url | relative_url }}" hidden>
+  <button class="panel-sipka" type="button" aria-expanded="false" aria-controls="panel-zoznam" aria-label="Zobraziť zoznam receptov">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5 16.5 12 9 19.5"/></svg>
+  </button>
+  <nav class="panel-zoznam" id="panel-zoznam" aria-label="Zoznam receptov" inert></nav>
+</div>
+<div class="panel-zaves" id="panel-zaves" hidden></div>
+<script type="module" src="{{ '/assets/js/panel.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

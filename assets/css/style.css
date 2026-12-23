@@ -136,6 +136,47 @@ mark.neiste { background: rgba(200,55,45,.15); color: var(--cervena-tmava); padd
 .foto:nth-child(even) img { transform: rotate(-1.2deg); }
 .foto:hover img { transform: rotate(0) scale(1.02); }
 
+/* Vysúvací zoznam receptov pri recepte */
+.panel { --sirka: min(340px, calc(100vw - 56px)); position: fixed; z-index: 40; inset: 0 auto 0 0; width: var(--sirka);
+  transform: translateX(-100%); transition: transform .28s ease; }
+.panel.otvoreny { transform: none; }
+.panel-zoznam { height: 100%; overflow-y: auto; overscroll-behavior: contain; padding: 0 1.1rem 1.5rem 1.3rem;
+  background: var(--papier); border-right: 5px solid var(--cervena); }
+.panel.otvoreny .panel-zoznam { box-shadow: 0 0 28px rgba(58,42,38,.18); }
+.panel-zoznam h2 { position: sticky; top: 0; z-index: 1; margin: 0 0 .3rem; padding: 1rem 0 .35rem; background: var(--papier);
+  color: var(--cervena); border-bottom: 2px solid var(--cervena); font-weight: 900; font-stretch: 108%;
+  font-size: .9rem; line-height: 1.25; text-transform: uppercase; letter-spacing: .03em; }
+.panel-zoznam ul { list-style: none; margin: 0 0 .8rem; padding: 0; }
+.panel-zoznam a { display: block; padding: .32rem 0; color: var(--text); text-decoration: none; font-size: .95rem;
+  font-weight: 500; line-height: 1.35; }
+.panel-zoznam a:hover { color: var(--cervena); text-decoration: underline; }
+.panel-zoznam a[aria-current] { margin-left: 1.1rem; color: var(--cervena); font-weight: 800; font-size: 1.05rem; }
+.panel-sipka { position: absolute; left: 100%; top: 50%; width: 34px; height: 84px; margin-top: -42px; padding: 0;
+  display: grid; place-items: center; border: 0; border-radius: 0 12px 12px 0; background: var(--cervena); color: var(--papier); cursor: pointer; }
+.panel-sipka:hover { background: var(--cervena-tmava); }
+.panel-sipka:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
+.panel-sipka svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round;
+  transition: transform .28s ease; }
+.panel.otvoreny .panel-sipka svg { transform: rotate(180deg); }
+.panel-zaves { position: fixed; z-index: 39; inset: 0; background: rgba(58,42,38,.35); }
+@media (min-width: 1000px) {
+  .panel-zaves { display: none; }
+  .stranka-recept { transition: padding-left .28s ease; }
+  .stranka-recept.s-panelom { padding-left: 360px; }
+}
+@media (max-width: 999px) {
+  body.s-panelom { overflow: hidden; }
+}
+@media (max-width: 700px) {
+  .panel-sipka { width: 24px; height: 76px; margin-top: -38px; }
+  .panel-sipka svg { width: 17px; height: 17px; }
+  .panel-zoznam a { padding: .5rem 0; }
+}
+.bez-animacie .panel, .bez-animacie .panel-sipka svg, .bez-animacie .stranka-recept { transition: none; }
+@media (prefers-reduced-motion: reduce) {
+  .panel, .panel-sipka svg, .stranka-recept { transition: none; }
+}
+
 /* Pätička */
 .paticka { display: flex; justify-content: space-between; margin-top: 3rem; padding: .9rem 0 1.1rem;
   border-top: 2px solid var(--cervena); color: var(--cervena); font-weight: 800; font-size: .8rem;
@@ -160,8 +201,9 @@ mark.neiste { background: rgba(200,55,45,.15); color: var(--cervena-tmava); padd
   .podnadpis { font-size: 1.9rem; }
 }
 @media print {
-  .lista, .paticka, .fotky, .drobenka, .tagy, .upozornenie { display: none; }
+  .panel, .panel-zaves, .lista, .paticka, .fotky, .drobenka, .tagy, .upozornenie { display: none; }
   .ram { border: 0; padding: 0; margin: 0; }
   .recept-telo { display: block; }
+  .stranka-recept.s-panelom { padding-left: 0; overflow: visible; }
   body { background: #fff; font-size: 11pt; }
 }
